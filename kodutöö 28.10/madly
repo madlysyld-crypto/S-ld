@@ -1,0 +1,23 @@
+>>> exec("""
+a = int(input("Sisesta esimese külje pikkus (a): "))
+b = int(input("Sisesta teise külje pikkus (b): "))
+c = int(input("Sisesta kolmanda külje pikkus (c): "))
+P=a+b+c
+print("Ristküliku ümbermõõt on:", P)
+""")
+Sisesta esimese külje pikkus (a): 7
+Sisesta teise külje pikkus (b): 7
+Sisesta kolmanda külje pikkus (c): 7
+Ristküliku ümbermõõt on: 21
+>>> exec("""
+hind = 12.90
+jootraha = 0.1
+kokku_kulub = hind*(1+jootraha)
+inimeste_arv = a
+a = int(input("Mitu inimest pitsat sõi?, (a) "))
+kulu_inimese_kohta = kokku_kulub / inimeste_arv
+print("Iga sõber maksab ", kulu_inimese_kohta)
+""")
+Mitu inimest pitsat sõi?, (a) 7
+Iga sõber maksab  2.027142857142857
+>>>
