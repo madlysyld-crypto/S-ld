@@ -117,3 +117,51 @@ Mundi_raadius=Mundi_dia/2 # cm
 Maa_ymbermot=2*pi*Maa_raadius*1000 # cm
 Mundi_arv=Maa_ymbermoot/Mundi_ymbermoot
 print(f"2-euroseid münte on vaja: {Mundi_arv:.of}") 
+
+
+
+try:
+  x = int(input("Sisesta arv:"))
+  x = 5
+  if x > 0:
+    print("Positiivne arv") 
+     print("See rida on ka if_i sees")
+  print("See rida täidetakse alati") 
+except ValueError:
+    print("Palun sisesta kehtiv täisarv.") 
+
+    # if...else lause
+    try:
+        x=int(input("Sisesta arv: "))
+        if x == 1: 
+            print("õige")
+        else:
+            print("vale")
+    except ValueError:
+        print("Palun sisesta kehtiv täisarv.")
+
+
+vastus = input("Kas soovid jätkata? (jah/ei) ") 
+#vastus="Jah" või vastus="Jah" vastus="Jah"
+if vastus.lower() == "jah":
+    print("Jätkame!")
+else:
+    print("Head aega!") 
+
+
+
+try:
+    summa = flood(input("Sisesta summa: "))
+    if summa<2000:
+        hind=summa*0.8
+    elif summa>1000:
+        hind=summa*0.9
+    else:
+        hind=summa
+    print("hind:", hind)
+except ValueError:
+    print("Palun sisesta täisarv.")
+
+
+
+
