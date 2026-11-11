@@ -64,4 +64,56 @@ print("Pii väärtus:", math.pi) # Pii väärtus
 print("?16 =", math.sqrt(16)) # Ruutelement
 print("sin(?/2) =", math.sin(math.pi / 2)) # Sinus
 print("sin(30°) =", round(math.sin(math.radians(30)), 2)) # Sinus
-print("5! =", math.factorial(5)) # Faktoriaal 1*2*3*4*5=120
+print("5! =", math.factorial(5)) # Faktoriaal 1*2*3*4*5=120 
+
+from math import*
+from datetime import *
+tana=date.today()
+print(f"Täna on {tana}")
+# 27/12/2022
+tana = tana.strftime("%d/%m/%Y") 
+print(tana1)
+# December 27, 2022
+tana = tana.strftime("%B %d, %Y")
+print(tana2)
+# 12/27/22
+tana = tana.strftime("%m/%d/%y")
+print(tana3)
+# Dec-27-2022
+tana = tana.strftime("%b-%d-%Y")
+print(tana4) 
+
+
+aasta=tana.year
+kuu=tana.month
+paev=tana.day
+print(f"Tänane aasta:{aasta}, kuu: {kuu}, päev: {paev}") 
+kuulõpuni=date(aasta, kuu+1, 1) - tana
+aastalõpuni=date(aasta+1, 1 1) - tana
+print(f"Jäänud päevi kuu lõpuni: {kuulõpuni.days}") 
+print(f"Jäämud päevi aasta lõpuni: {aastalõpuni.days}") 
+
+
+print("Tehe 3 + 8 / (4 - 2) * 4", 3 + 8 / (4- 2) * 4) 
+print("Tehe 3 + 8 / (4 - 2) * 4", 3 + 8 / (4- 2) * 4)
+print("Tehe 3 + 8 / (4 - 2) * 4", 3 + 8 / (4- 2) * 4) 
+ 
+try:
+    R=float(input("Sisesta ringi raadius R:")) 
+    ruudu_pindala=(2*R)**2
+    ruudud_ymbermoot=4*(2*R)
+    ringi_pindala=pi*R**2
+    ringi_ymbermoot=2*pi*R 
+    ptint(f"Ruudu pindala: {ruudu_pindala}, \nruudu ümbermööt: {ruudu_ymbermoot}, \nringi pindala {ringi_pindala}, \nringi ümbermõõt {ringi_ymbermoot}, \nruudu pindala {ruudu_pindala} ")
+except ValueError:
+    print("Palun sisesta kehtiv arv.")   
+
+
+
+Maa_raadius=6378 # km
+Mundi_dia=2 # cm
+Mundi_raadius=Mundi_dia/2 # cm
+
+Maa_ymbermot=2*pi*Maa_raadius*1000 # cm
+Mundi_arv=Maa_ymbermoot/Mundi_ymbermoot
+print(f"2-euroseid münte on vaja: {Mundi_arv:.of}") 
