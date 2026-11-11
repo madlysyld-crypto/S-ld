@@ -23,6 +23,7 @@
   <ItemGroup>
     <Compile Include="kodutöö1.py" />
     <Compile Include="linuaarsedprogrammid.py" />
+    <Compile Include="module1.py" />
     <Compile Include="Süld.py" />
     <Compile Include="töö11.py" />
   </ItemGroup>
