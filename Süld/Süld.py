@@ -32,7 +32,7 @@ while True:
             if x % 2 ==1:
                 print(x, emd=" ") 
     elif valik=="4":
-          print("V�ljun")
+          print("Väljun")
           break
     else:
           print("Viga: valik peab olema 1-4")
