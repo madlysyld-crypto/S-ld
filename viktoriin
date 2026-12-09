@@ -1,0 +1,62 @@
+import random
+
+kusimused = [
+    "Mis on Eesti pealinn?",
+    "Mitu planeeti on Päikesesüsteemis?",
+    "Mis aastal taastas Eesti iseseisvuse?",
+    "Mis on vee keemiline valem?",
+    "Kes on Eesti rahvuslind?"
+]
+
+vastused = [
+    "Tallinn",
+    "8",
+    "1991",
+    "H2O",
+    "suitsupääsuke"
+]
+
+while True:
+    mangijate_arv = int(input("Mitu mängijat osaleb? "))
+    nimed = []
+    tulemused = []
+
+    for mangija in range(mangijate_arv):
+        nimi = input(f"\nSisesta {mangija + 1}. mängija nimi: ")
+        nimed.append(nimi)
+
+        jarjekord = [0, 1, 2, 3, 4]
+        random.shuffle(jarjekord)
+
+        punktid = 0
+        print(f"--- Mängib {nimi} ---")
+
+        for nr in jarjekord:
+            kasutaja_vastus = input(kusimused[nr] + " ")
+
+            if kasutaja_vastus.lower() == vastused[nr].lower():
+                print("Õige!")
+                punktid = punktid + 1
+            else:
+                print("Vale! Õige vastus on:", vastused[nr])
+
+        protsent = round((punktid / len(kusimused)) * 100)
+        tulemused.append(punktid)
+        print(f"{nimi} sai {punktid} punkti ({protsent}%).")
+
+    print("\n=== TULEMUSED ===")
+    parim_tulemus = max(tulemused)
+
+    for i in range(mangijate_arv):
+        print(f"{nimed[i]}: {tulemused[i]} punkti")
+
+    print("\nVõitja(d):")
+    for i in range(mangijate_arv):
+        if tulemused[i] == parim_tulemus:
+            print(f" {nimed[i]} ({parim_tulemus} punkti)")
+
+    uuesti = input("\nKas soovite uuesti mängida? (jah/ei): ")
+    if uuesti.lower() != "jah":
+        print("Aitäh mängimast!")
+        break
+
