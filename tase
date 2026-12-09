@@ -1,0 +1,194 @@
+import random
+import msvcrt
+
+reeglid = {
+    "kivi": ["käärid", "sisalik"],
+    "käärid": ["paber", "sisalik"],
+    "paber": ["kivi", "spock"],
+    "sisalik": ["paber", "spock"],
+    "spock": ["kivi", "käärid"]
+}
+
+reziim = input("Vali mäng (1 = robotiga, 2 = kahekesi): ")
+lisamargid = input("Kas lisame 'sisalik' ja 'spock'? (jah/ei): ").lower()
+
+if lisamargid == "jah":
+    lubatud = ["kivi", "käärid", "paber", "sisalik", "spock"]
+else:
+    lubatud = ["kivi", "käärid", "paber"]
+
+nimed = []
+punktid = [0, 0]
+
+if reziim == "2":
+    nimed.append(input("1. mängija nimi: "))
+    nimed.append(input("2. mängija nimi: "))
+else:
+    nimed.append(input("Mängija nimi: "))
+    nimed.append("Robot")
+
+while punktid[0] < 3 and punktid[1] < 3:
+    print("\nKivi... käärid... paber... üks... kaks... kolm!")
+
+    if reziim == "1":
+        valik1 = input(f"Vali ({', '.join(lubatud)}) või 'lõpeta' => ").lower()
+    else:
+        print(f"{nimed[0]}, vali ({', '.join(lubatud)}) => ", end="", flush=True)
+        valik1 = ""
+        while True:
+            taht = msvcrt.getwch()  
+            if taht == "\r":       
+                print()
+                break
+            valik1 += taht
+            print("*", end="", flush=True)  
+        valik1 = valik1.lower()
+
+    if valik1 == "lõpeta":
+        break
+
+    if reziim == "1":
+        valik2 = random.choice(lubatud)
+        print(f"Robot valis: {valik2}")
+    else:
+        valik2 = input(f"{nimed[1]}, vali ({', '.join(lubatud)}) => ").lower()
+        if valik2 == "lõpeta":
+            break
+        print(f"{nimed[0]} valis: {valik1}")
+
+    if valik1 == valik2:
+        print("Viik! Mängime uuesti.")
+    elif valik2 in reeglid.get(valik1, []):
+        print(f"{nimed[0]} võitis vooru!")
+        punktid[0] += 1
+    else:
+        print(f"{nimed[1]} võitis vooru!")
+        punktid[1] += 1
+
+    print(f"Seis: {nimed[0]} {punktid[0]} – {nimed[1]} {punktid[1]}")
+
+print("\nMäng läbi!")
+print(f"Lõppseis: {nimed[0]} {punktid[0]} – {nimed[1]} {punktid[1]}")
+
+
+
+import random
+
+kusimused = [
+    "Mis on Eesti pealinn?",
+    "Mitu planeeti on Päikesesüsteemis?",
+    "Mis aastal taastas Eesti iseseisvuse?",
+    "Mis on vee keemiline valem?",
+    "Kes on Eesti rahvuslind?"
+]
+
+vastused = [
+    "Tallinn",
+    "8",
+    "1991",
+    "H2O",
+    "suitsupääsuke"
+]
+
+while True:
+    mangijate_arv = int(input("Mitu mängijat osaleb? "))
+    nimed = []
+    tulemused = []
+
+    for mangija in range(mangijate_arv):
+        nimi = input(f"\nSisesta {mangija + 1}. mängija nimi: ")
+        nimed.append(nimi)
+
+        jarjekord = [0, 1, 2, 3, 4]
+        random.shuffle(jarjekord)
+
+        punktid = 0
+        print(f"--- Mängib {nimi} ---")
+
+        for nr in jarjekord:
+            kasutaja_vastus = input(kusimused[nr] + " ")
+
+            if kasutaja_vastus.lower() == vastused[nr].lower():
+                print("Õige!")
+                punktid = punktid + 1
+            else:
+                print("Vale! Õige vastus on:", vastused[nr])
+
+        protsent = round((punktid / len(kusimused)) * 100)
+        tulemused.append(punktid)
+        print(f"{nimi} sai {punktid} punkti ({protsent}%).")
+
+    print("\n=== TULEMUSED ===")
+    parim_tulemus = max(tulemused)
+
+    for i in range(mangijate_arv):
+        print(f"{nimed[i]}: {tulemused[i]} punkti")
+
+    print("\nVõitja(d):")
+    for i in range(mangijate_arv):
+        if tulemused[i] == parim_tulemus:
+            print(f"🏆 {nimed[i]} ({parim_tulemus} punkti)")
+
+    uuesti = input("\nKas soovite uuesti mängida? (jah/ei): ")
+    if uuesti.lower() != "jah":
+        print("Aitäh mängimast!")
+        break
+
+    
+    
+    
+    
+    import random
+
+nimed = []
+punktid = []
+
+arv = int(input("Mitu mängijat on? "))
+
+for i in range(arv):
+    nimi = input("Sisesta mängija nimi: ")
+    nimed.append(nimi)
+    punktid.append(0) 
+
+nimed.append("Robot")
+punktid.append(0)
+
+for i in range(len(nimed)):
+    print("\n--- Mängib:", nimed[i], "---")
+    
+    while punktid[i] < 21:
+       
+        if nimed[i] == "Robot":
+            if punktid[i] < 17:
+                valik = "v"  
+            else:
+                valik = "l"  
+        
+        else:
+            print("Sul on", punktid[i], "punkti.")
+            valik = input("Kas viskad (v) või lõpetad (l)? ")
+
+        if valik == "v":
+            vise = random.randint(1, 6)
+            punktid[i] = punktid[i] + vise
+            print(nimed[i], "veeretas:", vise, "| Kokku:", punktid[i])
+            
+            if punktid[i] > 21:
+                print(nimed[i], "sai üle 21 ja kaotas!")
+                break
+        else:
+            print(nimed[i], "lõpetas käigu.")
+            break
+
+print("\n--- TULEMUSED ---")
+parim_tulemus = 0
+voitja = "Mitte keegi"
+
+for i in range(len(nimed)):
+    print(nimed[i], "-", punktid[i], "punkti")
+    
+    if punktid[i] <= 21 and punktid[i] > parim_tulemus:
+        parim_tulemus = punktid[i]
+        voitja = nimed[i]
+
+print("Võitja on:", voitja)
