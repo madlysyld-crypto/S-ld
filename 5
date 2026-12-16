@@ -1,0 +1,41 @@
+from Minu_Oma_Moodul import*
+
+
+nimi= "Maia"
+tervita(nimi)
+tervita("Kati")
+tervita(input("Sisesta oma nimi: "))
+
+# korrutis() funktsioon väljakutse
+tulemus=korruta(5, 3)
+while True:
+    try:
+        arv1=int(input("Arv 1:"))
+        arv2=int(input("Arv 2:"))
+        break
+    except ValueError:
+        print("Viga")
+tulemus=korruta(arv1,arv2)
+print(tulemus)
+
+# pindala_ümbermõõt() kasutamine
+
+l=float(input("Laius:"))
+p=float(input("Pikkus:"))
+S,P=pindala_ümbermõõt(p,l)
+print(f"Pindala on {S}")
+print(f"Ümbermõõt on {P}")
+
+#tervita_valitud_keeles() funktsioon väljakutse
+tervita_valitud_keeles(nimi)
+tervita_valitud_keeles(nimi, "en")
+tervita_valitud_keeles(nimi,"fr")
+
+tunni=float(input("Töötab tunnis:"))
+palk=palga_Arvutamine(tunnid)
+print(f"Töötaja palk on: {palk} eurot")
+tulumaks=tulumaks_arvutus()
+print(f"Töötaja tulumaks on {tulumaks}eurot")
+
+loenda(10)
+
