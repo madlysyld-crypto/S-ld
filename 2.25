@@ -1,0 +1,67 @@
+#1 ül
+print("Liigaasta kontroll") # parandatud jutumärk
+aasta = int(input("Sisesta aasta => ")) # muudetud numbriks
+if (aasta % 4 == 0 and aasta % 100 != 0) or (aasta % 400 == 0): # parandatud võrdusmärk, tingimus ja koolon
+    print("Liigaasta")
+else:
+    print("Tavaline aasta")
+
+print()
+print("Kütusekulu")
+km = float(input("Sisesta läbitud kilomeetrid => ")) # lisatud puuduv sulg
+liitrid = float(input("Sisesta kulunud kütus (l) => "))
+kulu = (liitrid / km) * 100 # parandatud arvutusvalem
+print("Kulu 100 km kohta:", round(kulu, 1), "l")
+if kulu < 5:
+    print("Säästlik auto")
+elif kulu <= 8: # parandatud vahemik
+    print("Keskmine kulu")
+else: # parandatud tingimuslause
+    print("Suur kulu")
+
+print()
+print("Kohviku arve")
+summa = float(input("Sisesta arve summa => "))
+kaart = input("Kas sul on kliendikaart (jah/ei)? => ")
+if kaart.lower() == "jah": # parandatud vastuse kontroll
+    summa = summa * 0.9
+print("Maksta:", round(summa, 2), "€")
+if summa >= 30: # parandatud võrdlusmärk
+    print("Saad tasuta magustoidu!")
+else: # lisatud koolon
+    print("Tasuta magustoiduni on puudu", round(30 - summa, 2), "€") # lisatud puuduv sulg
+
+
+#2 ül
+print("Vali programm:")
+print("1 - Liigaasta kontroll")
+print("2 - Kütusekulu")
+print("3 - Kohviku arve")
+
+valik = input("Sisesta valik (1-3) => ")
+
+if valik == "1":
+    aasta = int(input("Sisesta aasta: "))
+    if (aasta % 4 == 0 and aasta % 100 != 0) or (aasta % 400 == 0):
+        print(f"{aasta} on liigaasta. Veebruaris on 29 päeva.")
+    else:
+        print(f"{aasta} ei ole liigaasta. Veebruaris on 28 päeva.")
+
+elif valik == "2":
+    km = float(input("Sisesta läbitud kilomeetrid: "))
+    liitrid = float(input("Sisesta kulunud kütus liitrites: "))
+    
+    if km <= 0 or liitrid <= 0:
+        print("Viga: Kilomeetrite ja liitrite arv peab olema suurem kui null!")
+    else:
+        kulu = (liitrid / km) * 100
+        print(f"Keskmine kütusekulu on {kulu:.2f} l/100km.")
+
+elif valik == "3":
+    summa = float(input("Sisesta arve summa eurodes: "))
+    jootraha_protsent = float(input("Sisesta jootraha protsent (nt 10): "))
+    kokku = summa + (summa * jootraha_protsent / 100)
+    print(f"Arve kokku koos jootrahaga on {kokku:.2f} €.")
+
+else:
+    print("Vigane valik.") 
